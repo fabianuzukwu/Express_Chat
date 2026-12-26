@@ -1,0 +1,32 @@
+body {
+  font-family: sans-serif;
+  max-width: 500px;
+  margin: 20px auto;
+  padding: 0 10px;
+}
+
+#messages {
+  list-style: none;
+  padding: 10px;
+  border: 1px solid #ccc;
+  height: 300px;
+  overflow-y: auto;
+}
+
+#messages li {
+  margin-bottom: 8px;
+}
+
+input, button {
+  padding: 8px;
+  margin-bottom: 8px;
+}
+
+input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+#error {
+  color: red;
+}
