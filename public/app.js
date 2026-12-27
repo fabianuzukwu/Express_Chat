@@ -1,41 +1,55 @@
-const messageList = document.getElementById('messages');
-const form = document.getElementById('chat-form');
-const nameInput = document.getElementById('name');
-const textInput = document.getElementById('text');
-const errorText = document.getElementById('error');
-
-async function loadMessages() {
-  const response = await fetch('/api/messages');
-  const messages = await response.json();
-
-  messageList.textContent = '';
-
-  for (const msg of messages.data) {
-    const item = document.createElement('li');
-    const time = new Date(msg.time).toLocaleTimeString();
-    item.textContent = `[${time}] ${msg.name}: ${msg.text}`;
-    messageList.appendChild(item);
-  }
+let nickname = '';
+while (!nickname) {
+  nickname = (prompt('Choose a nickname') || '').trim();
 }
 
-form.addEventListener('submit', async (event) => {
-  event.preventDefault();
+const socket = io();
+const messageList = document.getElementById('messages');
+const form = document.getElementById('chat-form');
+const textInput = document.getElementById('text');
 
-  const response = await fetch('/api/messages', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ name: nameInput.value, text: textInput.value }),
-  });
+function addItem(content, className) {
+  const item = document.createElement('li');
+  item.textContent = content;
+  item.classList.add(className);
+  messageList.appendChild(item);
+  messageList.scrollTop = messageList.scrollHeight;
+}
 
-  if (!response.ok) {
-    errorText.textContent = 'Please enter a name and a message.';
-    return;
+function addMessage(msg) {
+  const time = new Date(msg.time).toLocaleTimeString();
+  let side;
+  if (msg.name === nickname) {
+    side = 'mine';
+  } else {
+    side = 'other';
   }
+  addItem(`[${time}] ${msg.name}: ${msg.text}`, side);
+}
 
-  errorText.textContent = '';
-  textInput.value = '';
-  loadMessages();
+socket.on('connect', () => {
+  socket.emit('join', nickname);
 });
 
-loadMessages();
-setInterval(loadMessages, 3000)
+socket.on('history', (messages) => {
+  messageList.textContent = '';
+  for (const msg of messages) {
+    addMessage(msg);
+  }
+});
+
+socket.on('chat message', addMessage);
+
+socket.on('notice', (notice) => {
+  addItem(notice, 'notice');
+});
+
+form.addEventListener('submit', (event) => {
+  event.preventDefault();
+
+  const text = textInput.value.trim();
+  if (!text) return;
+
+  socket.emit('chat message', text);
+  textInput.value = '';
+});
