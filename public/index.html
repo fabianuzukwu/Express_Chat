@@ -3,21 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>My Chat</title>
+  <title>ChatPulse</title>
   <link rel="stylesheet" href="style.css">
+  <script src="/socket.io/socket.io.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
-  <h1>My Chat</h1>
+  <h1>ChatPulse</h1>
 
   <ul id="messages"></ul>
 
   <form id="chat-form">
-    <input id="name" type="text" placeholder="Your name">
     <input id="text" type="text" placeholder="Type a message">
     <button type="submit">Send</button>
   </form>
-
-  <p id="error"></p>
 </body>
 </html>

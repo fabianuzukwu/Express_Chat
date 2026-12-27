@@ -17,6 +17,20 @@ body {
   margin-bottom: 8px;
 }
 
+.mine {
+  text-align: right;
+}
+
+.other {
+  text-align: left;
+}
+
+.notice {
+  text-align: center;
+  color: gray;
+  font-style: italic;
+}
+
 input, button {
   padding: 8px;
   margin-bottom: 8px;
@@ -25,8 +39,4 @@ input, button {
 input {
   width: 100%;
   box-sizing: border-box;
-}
-
-#error {
-  color: red;
 }
