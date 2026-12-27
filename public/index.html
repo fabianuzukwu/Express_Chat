@@ -11,11 +11,24 @@
 <body>
   <h1>ChatPulse</h1>
 
+  <select id="room">
+    <option>General</option>
+    <option>Study</option>
+    <option>Random</option>
+  </select>
+
+  <form id="room-form">
+    <input id="new-room" type="text" placeholder="New room name">
+    <button type="submit">Create room</button>
+  </form>
+
   <ul id="messages"></ul>
 
   <form id="chat-form">
     <input id="text" type="text" placeholder="Type a message">
     <button type="submit">Send</button>
   </form>
+
+  <p id="error"></p>
 </body>
 </html>

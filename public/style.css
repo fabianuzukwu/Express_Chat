@@ -31,12 +31,16 @@ body {
   font-style: italic;
 }
 
-input, button {
+select, input, button {
   padding: 8px;
   margin-bottom: 8px;
 }
 
-input {
+select, input {
   width: 100%;
   box-sizing: border-box;
+}
+
+#error {
+  color: red;
 }

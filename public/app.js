@@ -1,12 +1,22 @@
 let nickname = '';
-while (!nickname) {
-  nickname = (prompt('Choose a nickname') || '').trim();
+while (!nickname || nickname.length > 30) {
+  nickname = (prompt('Choose a nickname (up to 30 characters)') || '').trim();
 }
 
 const socket = io();
+const roomSelect = document.getElementById('room');
+const roomForm = document.getElementById('room-form');
+const newRoomInput = document.getElementById('new-room');
 const messageList = document.getElementById('messages');
-const form = document.getElementById('chat-form');
+const chatForm = document.getElementById('chat-form');
 const textInput = document.getElementById('text');
+const errorText = document.getElementById('error');
+
+function joinRoom() {
+  messageList.textContent = '';
+  errorText.textContent = '';
+  socket.emit('join room', { name: nickname, room: roomSelect.value });
+}
 
 function addItem(content, className) {
   const item = document.createElement('li');
@@ -18,18 +28,15 @@ function addItem(content, className) {
 
 function addMessage(msg) {
   const time = new Date(msg.time).toLocaleTimeString();
-  let side;
+  let side = 'other';
   if (msg.name === nickname) {
     side = 'mine';
-  } else {
-    side = 'other';
   }
   addItem(`[${time}] ${msg.name}: ${msg.text}`, side);
 }
 
-socket.on('connect', () => {
-  socket.emit('join', nickname);
-});
+socket.on('connect', joinRoom);
+roomSelect.addEventListener('change', joinRoom);
 
 socket.on('history', (messages) => {
   messageList.textContent = '';
@@ -38,18 +45,50 @@ socket.on('history', (messages) => {
   }
 });
 
-socket.on('chat message', addMessage);
+socket.on('chat message', (msg) => {
+  addMessage(msg);
+});
 
 socket.on('notice', (notice) => {
   addItem(notice, 'notice');
 });
 
-form.addEventListener('submit', (event) => {
+socket.on('error message', (message) => {
+  errorText.textContent = message;
+});
+
+socket.on('rooms', (rooms) => {
+  const current = roomSelect.value;
+  roomSelect.textContent = '';
+
+  for (const room of rooms) {
+    const option = document.createElement('option');
+    option.textContent = room;
+    roomSelect.appendChild(option);
+  }
+
+  roomSelect.value = current;
+});
+
+socket.on('room created', (room) => {
+  newRoomInput.value = '';
+  roomSelect.value = room;
+  joinRoom();
+});
+
+roomForm.addEventListener('submit', (event) => {
   event.preventDefault();
+  errorText.textContent = '';
+  socket.emit('create room', newRoomInput.value.trim());
+});
 
-  const text = textInput.value.trim();
-  if (!text) return;
+chatForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  errorText.textContent = '';
 
-  socket.emit('chat message', text);
-  textInput.value = '';
+  socket.emit('chat message', textInput.value);
+
+  if (textInput.value.length <= 500) {
+    textInput.value = '';
+  }
 });
