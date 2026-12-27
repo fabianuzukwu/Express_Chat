@@ -39,4 +39,3 @@ This project was built during the remote [Node.js internship](https://www.skill-
 [![SkillMe Node.js internship](https://img.shields.io/static/v1?label=SkillMe&message=Node.js%20internship&color=4f46e5)](https://www.skill-me-intern.in/portfolio.html?student_id=4507)
 
 Verified Proof of Work: https://www.skill-me-intern.in/portfolio.html?student_id=4507
-Copy README section 📋
