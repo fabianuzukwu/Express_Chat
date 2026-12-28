@@ -1,36 +1,53 @@
-# Express Chat
+# ChatPulse
 
-A simple chat app built with Express, where people can post and read messages in the browser. Built as my Week 1 task for the Skill Me internship.
+A real-time chat app built with Node.js, Express, Socket.IO and SQLite.
 
 ## Features
 
-- Post a message with your name
-- See each message with the sender and time
-- Empty messages are rejected (status 400)
-- New messages appear automatically every 3 seconds (polling)
+- Chat rooms, including creating new ones
+- Message history that survives restarts
+- Live online users and typing indicator
+- Emoji reactions
+- Server-side validation
 
-## Tech Stack
+## Setup
 
-Node.js, Express, HTML, CSS, JavaScript
+1. Install Node.js
+2. Clone this repository and open the folder
+3. Run `npm install`
+4. Run `node server.js`
+5. Open http://localhost:3000 in two tabs
 
-## How to Run
+## Screenshots
 
-1. Clone this repository and open the folder
-2. Run `npm install`
-3. Run `node server.js`
-4. Open http://localhost:3000
+![Chat rooms](screenshots/chat.png)
+![Typing indicator](screenshots/typing.png)
 
-## API Endpoints
+## Socket Events
 
-| Method | Route | Description |
-| --- | --- | --- |
-| GET | /api/messages | Returns all messages |
-| POST | /api/messages | Adds a message (body: name, text) |
+| Event | Sent by | Data | Purpose |
+| --- | --- | --- | --- |
+| join room | client | { name, room } | Join or switch room |
+| history | server | [ { name, text, time } ] | Recent messages |
+| chat message | client | text | Send a message |
+| chat message | server | { name, text, time } | New message |
+| notice | server | text | Joined or left |
+| error message | server | text | What went wrong |
+| create room | client | room name | Create a room |
+| rooms | server | [ name ] | All rooms |
+| room created | server | room name | Move the creator |
+| room users | server | [ name ] | Who is in the room |
+| typing | client | none | Started typing |
+| typing | server | { id, name } | Someone is typing |
+| stop typing | client | none | Stopped typing |
+| stop typing | server | socket id | Remove indicator |
+| react | client | { messageId, emoji } | Add or remove a reaction |
+| reaction update | server | { messageId, counts } | New reaction counts |
 
-## Limitations
+## HTTP Endpoints
 
-- Messages are stored in memory, so they are lost when the server restarts
-- The page checks for new messages every 3 seconds, so they are not instant
+- GET /api/messages?room=General returns recent messages
+- POST /api/messages saves a message (room, name, text)
 
   ## Internship
 

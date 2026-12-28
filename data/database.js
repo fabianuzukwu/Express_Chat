@@ -21,16 +21,24 @@ function saveMessage(room, name, text) {
     const time = new Date().toISOString()
 
     const query = db.prepare('INSERT INTO messages (room, name, text, created_at) VALUES (?, ?, ?, ?)')
-    query.run(room, name, text, time)
+    const result = query.run(room, name, text, time)
 
-    return { name: name, text: text, time: time }
+    return { id: result.lastInsertRowid, name: name, text: text, time: time }
 }
 
 function getRecentMessages(room) {
-    const query = db.prepare('SELECT name, text, created_at AS time FROM messages WHERE room = ? ORDER BY id DESC LIMIT 50')
-    const messages = query.all(room)
+    const query = db.prepare('SELECT id, name, text, created_at AS time FROM messages WHERE room = ? ORDER BY id DESC LIMIT 50')
 
-    return messages.reverse()
+    return query.all(room).reverse()
+}
+
+function messageExists(id, room) {
+    const row = db.prepare('SELECT id FROM messages WHERE id = ? AND room = ?').get(id, room)
+
+    if (row) {
+        return true
+    }
+    return false
 }
 
 function getRooms() {
@@ -46,4 +54,4 @@ function addRoom(name) {
     return result.changes === 1
 }
 
-module.exports = { saveMessage, getRecentMessages, getRooms, addRoom }
+module.exports = { saveMessage, getRecentMessages, getRooms, addRoom, messageExists }

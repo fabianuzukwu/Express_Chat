@@ -9,26 +9,37 @@
   <script src="app.js" defer></script>
 </head>
 <body>
-  <h1>ChatPulse</h1>
+  <div class="app">
+    <header>
+      <h1 class="logo">ChatPulse</h1>
+      <select id="room">
+        <option>General</option>
+        <option>Study</option>
+        <option>Random</option>
+      </select>
+    </header>
 
-  <select id="room">
-    <option>General</option>
-    <option>Study</option>
-    <option>Random</option>
-  </select>
+    <form id="room-form" class="row">
+      <input id="new-room" type="text" placeholder="New room name">
+      <button type="submit">Create</button>
+    </form>
 
-  <form id="room-form">
-    <input id="new-room" type="text" placeholder="New room name">
-    <button type="submit">Create room</button>
-  </form>
+    <div class="layout">
+      <aside>
+        <h2>Online</h2>
+        <ul id="users"></ul>
+      </aside>
 
-  <ul id="messages"></ul>
-
-  <form id="chat-form">
-    <input id="text" type="text" placeholder="Type a message">
-    <button type="submit">Send</button>
-  </form>
-
-  <p id="error"></p>
+      <main>
+        <ul id="messages"></ul>
+        <p id="typing"></p>
+        <form id="chat-form" class="row">
+          <input id="text" type="text" placeholder="Type a message" autocomplete="off">
+          <button id="send" type="submit" disabled>Send</button>
+        </form>
+        <p id="error"></p>
+      </main>
+    </div>
+  </div>
 </body>
 </html>
