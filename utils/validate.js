@@ -25,4 +25,6 @@ function isValidRoomName(name) {
     return /^[A-Za-z0-9-]{1,20}$/.test(name)
 }
 
-module.exports = { isValidName, getTextError, isValidRoomName }
+const emojis = ['👍', '❤️', '😂']
+
+module.exports = { isValidName, getTextError, isValidRoomName, emojis }
